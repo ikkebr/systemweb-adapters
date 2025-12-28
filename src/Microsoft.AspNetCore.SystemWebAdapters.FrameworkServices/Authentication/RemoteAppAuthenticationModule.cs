@@ -40,7 +40,9 @@ internal sealed class RemoteAppAuthenticationModule : RemoteModule
             var originalUrlPath = context.Request.QueryString[AuthenticationConstants.OriginalUrlQueryParamName];
 
             // To redirect, an original URL must be present and it must be a relative path
-            if (!string.IsNullOrEmpty(originalUrlPath) && originalUrlPath.StartsWith("/", StringComparison.Ordinal))
+            if (!string.IsNullOrEmpty(originalUrlPath)
+                && originalUrlPath.StartsWith("/", StringComparison.Ordinal)
+                && !originalUrlPath.StartsWith("//", StringComparison.Ordinal))
             {
                 context.Response.StatusCode = 302;
 
